@@ -205,7 +205,7 @@ def main():
     print("=" * 60)
 
     # ── Demo: read from file ──
-    input_dir = "input_files"
+    input_dir = "../input_files"
     valid_file = os.path.join(input_dir, "matrix_50x80_80x60.txt")
 
     print(f"\n[1] Reading matrices from file: {valid_file}")
