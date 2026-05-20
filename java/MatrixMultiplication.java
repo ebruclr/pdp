@@ -11,9 +11,7 @@ import java.util.*;
 
 public class MatrixMultiplication {
 
-    // ─────────────────────────────────────────────
     // Custom Exception
-    // ─────────────────────────────────────────────
 
     static class MatrixException extends Exception {
         MatrixException(String msg) {
@@ -21,9 +19,7 @@ public class MatrixMultiplication {
         }
     }
 
-    // ─────────────────────────────────────────────
     // File Reading with Exception Handling
-    // ─────────────────────────────────────────────
 
     static int[][] readMatrixArray(List<String> lines, int startIdx, int[] outDims)
             throws MatrixException {
@@ -111,9 +107,7 @@ public class MatrixMultiplication {
         return new int[][][]{A, B};
     }
 
-    // ─────────────────────────────────────────────
     // Matrix Multiplication — int[][]
-    // ─────────────────────────────────────────────
 
     static int[][] multiplyArray(int[][] A, int[][] B) {
         int n = A.length, m = A[0].length, q = B[0].length;
@@ -125,9 +119,7 @@ public class MatrixMultiplication {
         return C;
     }
 
-    // ─────────────────────────────────────────────
     // Matrix Multiplication — ArrayList
-    // ─────────────────────────────────────────────
 
     static ArrayList<ArrayList<Integer>> multiplyArrayList(
             ArrayList<ArrayList<Integer>> A,
@@ -145,9 +137,7 @@ public class MatrixMultiplication {
         return C;
     }
 
-    // ─────────────────────────────────────────────
     // Random matrix generators
-    // ─────────────────────────────────────────────
 
     static Random rng = new Random(42);
 
@@ -170,9 +160,7 @@ public class MatrixMultiplication {
         return M;
     }
 
-    // ─────────────────────────────────────────────
     // Benchmark helpers
-    // ─────────────────────────────────────────────
 
     static double benchmarkArray(int n, int m, int p, int q, int runs) {
         double total = 0;
@@ -237,9 +225,7 @@ public class MatrixMultiplication {
         return total / runs;
     }
 
-    // ─────────────────────────────────────────────
     // Main
-    // ─────────────────────────────────────────────
 
     public static void main(String[] args) {
         System.out.println("=".repeat(60));

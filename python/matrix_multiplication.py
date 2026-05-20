@@ -11,9 +11,7 @@ import random
 import sys
 
 
-# ─────────────────────────────────────────────
 # Matrix File Reading with Exception Handling
-# ─────────────────────────────────────────────
 
 class MatrixError(Exception):
     pass
@@ -100,9 +98,7 @@ def read_matrices_from_file(filepath):
     return A, B
 
 
-# ─────────────────────────────────────────────
 # Matrix Multiplication
-# ─────────────────────────────────────────────
 
 def multiply_matrices(A, B):
     """Standard matrix multiplication using list of lists."""
@@ -119,9 +115,7 @@ def multiply_matrices(A, B):
     return C
 
 
-# ─────────────────────────────────────────────
 # Benchmark 1: list of lists (data structure)
-# ─────────────────────────────────────────────
 
 def benchmark_list_of_lists(n, m, p, q, runs=5):
     """Benchmark matrix multiplication using list of lists."""
@@ -136,9 +130,7 @@ def benchmark_list_of_lists(n, m, p, q, runs=5):
     return sum(times) / len(times)
 
 
-# ─────────────────────────────────────────────
 # Benchmark 2: Direct vs Function Call
-# ─────────────────────────────────────────────
 
 def element_multiply(a, b):
     return a * b
@@ -185,9 +177,7 @@ def benchmark_direct_vs_function(n, m, runs=5):
     return sum(times_direct) / len(times_direct), sum(times_func) / len(times_func)
 
 
-# ─────────────────────────────────────────────
 # Main
-# ─────────────────────────────────────────────
 
 def print_matrix(M, label="Matrix"):
     print(f"\n{label} ({len(M)}x{len(M[0])}):")

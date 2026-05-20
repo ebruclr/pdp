@@ -18,18 +18,14 @@
 #include <numeric>
 #include <algorithm>
 
-// ─────────────────────────────────────────────
 // Custom Exception
-// ─────────────────────────────────────────────
 
 class MatrixError : public std::runtime_error {
 public:
     explicit MatrixError(const std::string& msg) : std::runtime_error(msg) {}
 };
 
-// ─────────────────────────────────────────────
 // Matrix struct (raw pointer version)
-// ─────────────────────────────────────────────
 
 struct RawMatrix {
     int rows, cols;
@@ -52,9 +48,7 @@ struct RawMatrix {
     RawMatrix& operator=(const RawMatrix&) = delete;
 };
 
-// ─────────────────────────────────────────────
 // File Reading with Exception Handling
-// ─────────────────────────────────────────────
 
 void readMatrixVector(std::istream& in,
                       int lineOffset,
@@ -143,9 +137,7 @@ void readMatricesFromFile(const std::string& filepath,
                           ") must equal rows of B (" + std::to_string(nB) + ").");
 }
 
-// ─────────────────────────────────────────────
 // Matrix Multiplication — Vector version
-// ─────────────────────────────────────────────
 
 std::vector<std::vector<int>> multiplyVector(
     const std::vector<std::vector<int>>& A,
@@ -160,9 +152,7 @@ std::vector<std::vector<int>> multiplyVector(
     return C;
 }
 
-// ─────────────────────────────────────────────
 // Matrix Multiplication — Raw pointer version
-// ─────────────────────────────────────────────
 
 void multiplyRaw(int** A, int** B, int** C, int n, int m, int q) {
     for (int i = 0; i < n; ++i)
@@ -171,9 +161,7 @@ void multiplyRaw(int** A, int** B, int** C, int n, int m, int q) {
                 C[i][j] += A[i][k] * B[k][j];
 }
 
-// ─────────────────────────────────────────────
 // Random matrix generators
-// ─────────────────────────────────────────────
 
 std::mt19937 rng(42);
 std::uniform_int_distribution<int> dist(0, 9);
@@ -190,9 +178,7 @@ void fillVector(std::vector<std::vector<int>>& M) {
             v = dist(rng);
 }
 
-// ─────────────────────────────────────────────
 // Benchmark helpers
-// ─────────────────────────────────────────────
 
 double benchmarkDynamicArray(int n, int m, int p, int q, int runs = 5) {
     std::vector<double> times;
@@ -259,9 +245,7 @@ double benchmarkElementwiseFunctionCall(int n, int m, int runs = 5) {
     return std::accumulate(times.begin(), times.end(), 0.0) / runs;
 }
 
-// ─────────────────────────────────────────────
 // Main
-// ─────────────────────────────────────────────
 
 int main(int argc, char* argv[]) {
     std::cout << std::string(60, '=') << "\n";
