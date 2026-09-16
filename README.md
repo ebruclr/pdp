@@ -1,8 +1,3 @@
-**Group Information**
-Full Name: Ebru Çağlar / Sudenaz Kızılçay
-Student ID: B231202064 / B231202050
-
-
 **Project Structure**
 
 For the program to run correctly, the following folder structure must be preserved:
